@@ -33,7 +33,6 @@ import AmazonwebservicesOriginalWordmark from "devicons-react/lib/icons/Amazonwe
 import GooglecloudOriginal from "devicons-react/lib/icons/GooglecloudOriginal";
 import GrafanaOriginal from "devicons-react/lib/icons/GrafanaOriginal";
 import FlutterOriginal from "devicons-react/lib/icons/FlutterOriginal";
-import DartOriginal from "devicons-react/lib/icons/DartOriginal";
 
 export type DeviconType = ComponentType<{ size?: number; className?: string }>;
 
@@ -61,8 +60,8 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Models & LLM Stack",
-    blurb: "Model APIs, gateways, managed access, and inference serving.",
+    category: "Models & LLM Stack (Production)",
+    blurb: "Production model APIs, managed access, and runtime optimization.",
     items: [
       {
         name: "OpenAI / GPT",
@@ -81,38 +80,20 @@ export const skillGroups: SkillGroup[] = [
         name: "Gemini",
         image: "/logos/gemini.svg",
         description:
-          "Multimodal product features including media analysis, autofill, and liveness checks.",
+          "Multimodal AI video analysis, metadata extraction, and identity verification.",
       },
       {
         name: "Amazon Bedrock",
         image: "/logos/bedrock.svg",
         imageClassName: "icon-pastel-adaptive",
         description:
-          "Managed model access and application integration in current AI engineering work.",
+          "Managed foundation model integration in production AI workflows.",
       },
       {
-        name: "Portkey",
+        name: "ONNX Runtime",
         icon: Router,
         description:
-          "AI gateway used in application and enterprise model integrations.",
-      },
-      {
-        name: "LiteLLM",
-        icon: Cable,
-        description: "Unified model API access and integration tooling.",
-      },
-      {
-        name: "vLLM",
-        image: "/logos/vllm.svg",
-        description:
-          "LLM inference serving used in current AI engineering work.",
-      },
-      {
-        name: "Ollama",
-        image: "/logos/ollama.svg",
-        imageClassName: "icon-mono-adaptive",
-        description:
-          "Model runtime and application integration used in current AI engineering work.",
+          "Low-latency local model inference and container-aware concurrency optimization.",
       },
     ],
   },
@@ -125,36 +106,36 @@ export const skillGroups: SkillGroup[] = [
         name: "AI Agents",
         icon: Bot,
         description:
-          "Multi-agent orchestration across concierge and product-domain agents.",
+          "Multi-step agentic workflows, tool calling, and domain orchestration.",
       },
       {
         name: "RAG",
         icon: BookOpen,
         description:
-          "Retrieval-grounded applications and knowledge assistants.",
+          "Retrieval-grounded applications and hybrid-search knowledge assistants.",
       },
       {
         name: "Vector Search",
         icon: Search,
-        description: "Embeddings, pgvector-based feed ranking, and retrieval.",
+        description: "Embeddings, pgvector-based feed ranking, and ChromaDB retrieval.",
       },
       {
         name: "LLM Evaluation",
         icon: FlaskConical,
-        description: "Testing and evaluation of enterprise agent workflows.",
+        description: "Automated single-turn and multi-turn agent evaluation suites.",
       },
       {
         name: "Guardrails",
         icon: ShieldCheck,
         description:
-          "Lending guardrails, deterministic data, and off-topic handling.",
+          "Deterministic workflow controls, compliance checks, and low-latency inference.",
       },
       {
         name: "MCP",
         image: "/logos/mcp.svg",
         imageClassName: "icon-mono-adaptive",
         description:
-          "MCP tools and AI coding assistants used during development.",
+          "API and Model Context Protocol (MCP) integrations for enterprise AI agents.",
       },
     ],
   },
@@ -189,10 +170,10 @@ export const skillGroups: SkillGroup[] = [
         description: "Backend APIs and real-time applications.",
       },
       {
-        name: "gRPC",
+        name: "ConnectRPC",
         icon: GrpcOriginal,
         iconClassName: "icon-grpc-adaptive",
-        description: "ConnectRPC/gRPC APIs and Protobuf service contracts.",
+        description: "ConnectRPC APIs and Protocol Buffers (Protobuf) service contracts.",
       },
       {
         name: "REST APIs",
@@ -230,7 +211,7 @@ export const skillGroups: SkillGroup[] = [
       {
         name: "PostgreSQL",
         icon: PostgresqlOriginal,
-        description: "Relational data, pgvector, and PostGIS.",
+        description: "Relational data, TimescaleDB hypertables, pgvector, and PostGIS.",
       },
       {
         name: "Redis",
@@ -282,21 +263,21 @@ export const skillGroups: SkillGroup[] = [
           "Metrics, logs, and dashboards with Grafana, Loki, and Prometheus.",
       },
       {
-        name: "SSO",
+        name: "Vault & Security",
         icon: KeyRound,
-        description: "Employee authentication and single sign-on at Neosenth.",
+        description: "HashiCorp Vault secret management in CI/CD and automated PII redaction.",
       },
       {
         name: "VPN",
         icon: ShieldCheck,
         description:
-          "Internal resource access at Neosenth; WireGuard and OpenVPN at Zeliot.",
+          "Company-wide WireGuard and OpenVPN infrastructure for secure engineering access.",
       },
     ],
   },
   {
-    category: "Frontend & mobile",
-    blurb: "Interfaces for shipped web and mobile products.",
+    category: "Frontend & Local AI R&D",
+    blurb: "Web interfaces alongside self-hosted LLM experimentation on Linux/k3s.",
     items: [
       {
         name: "React",
@@ -311,14 +292,22 @@ export const skillGroups: SkillGroup[] = [
         description: "React web applications.",
       },
       {
-        name: "Flutter",
-        icon: FlutterOriginal,
-        description: "ViHi clients for iOS and Android.",
+        name: "vLLM",
+        image: "/logos/vllm.svg",
+        description:
+          "Self-hosted LLM inference serving and KV-cache benchmarking in local R&D.",
       },
       {
-        name: "Dart",
-        icon: DartOriginal,
-        description: "Flutter application development.",
+        name: "Ollama",
+        image: "/logos/ollama.svg",
+        imageClassName: "icon-mono-adaptive",
+        description:
+          "Local model runtime used for self-hosted LLM prototyping and evaluation.",
+      },
+      {
+        name: "LiteLLM",
+        icon: Cable,
+        description: "Local and self-hosted LLM gateway experimentation and benchmarking.",
       },
     ],
   },
@@ -328,6 +317,21 @@ export const skillGroups: SkillGroup[] = [
 export const technologies: Tech[] = [
   ...skillGroups.flatMap((group) => group.items),
   // Precise project technology labels retain their broader skill's artwork.
+  {
+    name: "TimescaleDB",
+    icon: PostgresqlOriginal,
+    description: "PostgreSQL time-series hypertables for high-frequency telemetry.",
+  },
+  {
+    name: "FastAPI",
+    icon: PythonOriginal,
+    description: "High-performance Python API framework.",
+  },
+  {
+    name: "Flutter",
+    icon: FlutterOriginal,
+    description: "Cross-platform mobile client layer.",
+  },
   {
     name: "pgvector",
     icon: Search,

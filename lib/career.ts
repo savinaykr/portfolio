@@ -9,84 +9,94 @@ export interface ExperienceRole {
 
 export const roles: ExperienceRole[] = [
   {
-    company: "Commonwealth Bank of Australia (CBA)",
+    company: "Commonwealth Bank of Australia",
     shortName: "Commonwealth Bank of Australia",
-    role: "Senior AI Engineer · Contract",
-    dates: "Aug 2026 – Present",
+    role: "Senior AI Engineer",
+    dates: "Aug 2026 - Present",
     current: true,
-    summary: "I build AI agents and the systems they rely on. In Business Intelligence, I work with data scientists to connect agents to tools and data through APIs and the Model Context Protocol (MCP). Earlier, I built Companion’s business overdraft workflow and led the work on credit limit increases across concierge and product agents.",
-  },
-  {
-    company: "Neosenth (Neosenth India Pvt. Ltd.)",
-    shortName: "Neosenth",
-    role: "Technical Lead & Co-Founder",
-    dates: "May 2026 – Aug 2026",
-    summary: "I co-founded the team behind ViHi and led product engineering, cloud deployments, and employee access across the company.",
+    summary:
+      "Building regulated banking AI workflows, API and MCP integrations, automated LLM evaluation suites, and low-latency guardrail services on AWS ECS in Python and Go.",
   },
   {
     company: "Lumen (formerly CenturyLink)",
     shortName: "Lumen",
     role: "Senior Software Engineer (SDC-II)",
-    dates: "Nov 2024 – May 2026",
-    summary: "I worked on network automation and built a retrieval-based assistant that helped engineers investigate production logs.",
+    dates: "Nov 2024 - May 2026",
+    summary:
+      "Built durable TypeScript and Node.js backend services for Network as a Service (NaaS) automation using Temporal workflows and Kafka, alongside internal RAG tooling and Jenkins/Vault CI/CD security.",
   },
   {
     company: "Zeliot (Zeliot Connected Services Pvt. Ltd.)",
+    shortName: "Zeliot",
     role: "Senior Software Engineer (Team Lead)",
-    dates: "Mar 2023 – Dec 2024",
-    summary: "I led an engineering team building fleet software and introduced company-wide VPN access to development and production resources.",
+    dates: "Mar 2023 - Oct 2024",
+    summary:
+      "Led backend architecture and a team of 6+ engineers across Node.js, TypeScript, and Python services, spanning high-throughput Kafka and PostgreSQL/TimescaleDB telemetry, GraphQL and REST APIs with Redis caching, CI/CD, VPN infrastructure, and computer vision analytics.",
   },
   {
-    company: "Simulation Software and Technology (S2T)",
+    company: "Simulation Software and Technology (S2T) Pte Ltd",
+    shortName: "S2T Pte Ltd",
     role: "Software Engineer",
-    dates: "Sep 2021 – Feb 2023",
-    summary: "I built investigation tools and internal profile management software and led a migration from Docker Swarm to Kubernetes.",
+    dates: "Sep 2021 - Jan 2023",
+    summary:
+      "Built backend and full-stack features (Python, Node.js, React) for cyber-intelligence platforms, led on-premises Docker Swarm to Kubernetes migrations, and optimized MongoDB and Neo4j data pipelines.",
   },
   {
     company: "Career Capsule (BetaBrains Pvt. Ltd.)",
+    shortName: "Career Capsule",
     role: "Technical Lead / Co-Founder",
-    dates: "Feb 2019 – Apr 2021",
-    summary: "I co-founded an education startup and led development of its live classroom and release infrastructure.",
+    dates: "Feb 2019 - Sep 2021",
+    summary:
+      "Co-founded an edtech platform built from scratch in JavaScript, featuring WebRTC live classrooms and autoscaling microservices on Kubernetes, PostgreSQL, and AWS S3.",
   },
 ];
 
 export const featuredWork = [
   {
-    id: "companion", label: "Companion · Commonwealth Bank of Australia", title: "Building an overdraft application for Companion",
-    summary: "Companion is the bank’s AI agent and is now available to customers. I built its business overdraft application workflow.",
-    tools: ["Python", "Multi-agent workflows", "Guardrails"],
+    id: "ai-workflows",
+    label: "Applied AI & Guardrails · Enterprise Banking",
+    title: "Designing governed, low-latency AI workflows",
+    summary:
+      "Building deterministic multi-step AI workflows, MCP tool integrations, automated evaluation suites, and low-latency guardrail services in regulated environments.",
+    tools: ["Python", "Go", "MCP", "LLM evaluation", "Guardrails", "AWS"],
     story: [
-      "A customer might ask an unrelated question midway through an overdraft application. I implemented the multi-step flow for Companion, including off-topic handling, disclosures, credit checks, and deterministic application data.",
-      "I built the overdraft flow for the earlier Companion v2 pilot. The bank has since released Companion to customers. For credit limit increases, I led the integration between concierge and product agents from a relevant offer or direct request through the application.",
+      "Customer-facing AI workflows in regulated environments cannot rely on open-ended generation alone. Users ask unexpected follow-up questions mid-flow, inputs must stay deterministic, and compliance controls have to hold under concurrent load.",
+      "My work focuses on pairing structured workflow orchestration and MCP tool integrations with automated single-turn and multi-turn evaluation suites, alongside low-latency inference and concurrency optimizations on containerized infrastructure.",
     ],
   },
   {
-    id: "sml-saarthi", label: "SML Saarthi · Zeliot", title: "Why fuel-theft alerts were falling behind",
-    summary: "I traced delayed alerts to repeated database reads and rebuilt how the fuel-monitoring service processed vehicle data.",
-    tools: ["Kafka", "Stream processing", "Database transactions"],
+    id: "fleet-telemetry",
+    label: "Distributed Systems · Commercial Telematics",
+    title: "Re-architecting high-throughput real-time vehicle alerting",
+    summary:
+      "Scaling a real-time IoT telemetry and fuel-monitoring pipeline for tens of thousands of connected vehicles reporting every ten seconds.",
+    tools: ["Kafka", "PostgreSQL", "TimescaleDB", "Redis", "Node.js"],
     story: [
-      "Vehicles reported every ten seconds. As the customer prepared to onboard 50,000 vehicles, each theft check was rereading a full day of history.",
-      "I replaced those scans with bounded queues of recent packets per vehicle, parallelized Kafka processing, and grouped writes into transactions. The pipeline kept up with incoming packets and alerts became reliable again.",
+      "At high telemetry cadences across a 50,000-vehicle fleet rollout, serial event consumption and broad historical database reads created growing alert lag.",
+      "I re-architected the pipeline with partitioned Kafka consumers, bounded in-memory per-vehicle queues, TimescaleDB hypertable optimizations, and transactional writes, alongside Redis caching and query chunking for heavy GraphQL and REST analytics dashboards.",
     ],
   },
   {
-    id: "vihi", label: "ViHi · Neosenth", title: "How we ran ViHi and gave the team access",
-    summary: "I built the deployment platform for our mobile marketplace and set up how employees signed in and accessed internal services.",
-    tools: ["AWS", "Google Cloud", "Kubernetes", "SSO", "VPN"],
+    id: "vihi",
+    label: "ViHi (vihi.now) · Video-First Mobile Beauty Marketplace",
+    title: "Building a multi-cloud video-first mobile marketplace",
+    summary:
+      "Architected Go microservices, an async multi-cloud video and Gemini AI pipeline, pgvector ranking, and Kubernetes GitOps infrastructure for iOS and Android across 10 Indian locales.",
+    tools: ["Go", "PostgreSQL", "NATS JetStream", "Gemini", "pgvector", "AWS", "GCP", "Kubernetes"],
     story: [
-      "A seller could use a photo to start a listing. I built AI-assisted autofill into ViHi and led engineering through launch on iOS and Android in ten Indian locales.",
-      "I also built the AWS and Google Cloud deployment infrastructure, including Kubernetes, and implemented employee single sign-on and VPN access to internal services.",
+      "ViHi connects users with verified beauty professionals through short-form video portfolios with direct booking. Shipping across iOS and Android in ten Indian locales required keeping the marketplace responsive while processing video uploads.",
+      "I architected Go microservices backed by ConnectRPC, Protobuf, service-owned PostgreSQL/PostGIS, and NATS JetStream transactional outboxes, paired with a parallel multi-cloud media and Gemini video analysis pipeline (Cloudflare R2, AWS EventBridge, Lambda, MediaConvert, GCS) and Python pgvector feed ranking with deterministic fallback on AWS, Google Cloud, Terraform, Kubernetes, and FluxCD.",
     ],
   },
 ];
 
 export const projects = [
   {
-    title: "Enterprise knowledge & automation",
-    category: "Lumen · Employer work",
+    title: "Network Automation & Internal RAG Assistant",
+    category: "Lumen · Distributed Systems & Applied AI",
     description:
-      "Built a RAG assistant that analyzes production logs and suggests fixes using internal documentation. Delivered Colorless and Intent-Based Networking automation with Temporal and Itential, working across network, platform, and product teams.",
-    technologies: ["RAG", "TypeScript", "Temporal", "Itential"],
+      "Owned durable TypeScript and Node.js backend services with Temporal saga workflows and Kafka event consumers for multi-vendor network automation, alongside a hybrid-search RAG assistant for log troubleshooting and Vault-backed Jenkins CI/CD security.",
+    technologies: ["TypeScript", "Node.js", "Temporal", "Kafka", "RAG"],
     highlighted: false,
   },
   {

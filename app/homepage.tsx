@@ -27,23 +27,23 @@ export default function Homepage(props: IHomepageProps) {
                 {
                   icon: Bot,
                   area: "Applied AI & agents",
-                  summary: "AI agents that use tools and data.",
+                  summary: "Governed agent workflows, MCP integrations, and LLM evaluation.",
                   description:
-                    "I design multi-step agent workflows and build the APIs and MCP tools they use. I work with data scientists to test how agents handle decisions, handoffs, and unexpected questions.",
+                    "I build deterministic multi-step agent workflows, API and MCP tool integrations, automated LLM evaluation suites, and low-latency guardrail services.",
                 },
                 {
                   icon: Network,
                   area: "Distributed systems",
                   summary: "Event processing and reliable backend services.",
                   description:
-                    "I build event-driven services in Python and Go. For a fleet monitoring system, I parallelized Kafka consumers and kept recent readings in memory so fuel alerts could keep up with incoming data.",
+                    "I build high-throughput event-driven backends in TypeScript, Node.js, Go, and Python using Kafka, Temporal, NATS JetStream, PostgreSQL, GraphQL, and Redis.",
                 },
                 {
                   icon: Cloud,
                   area: "Cloud infrastructure",
-                  summary: "Cloud deployments and secure team access.",
+                  summary: "Multi-cloud deployments, CI/CD, and security.",
                   description:
-                    "I built a startup’s deployment infrastructure on AWS and Google Cloud with Docker and Kubernetes. I also set up SSO for employees and VPN access to internal resources.",
+                    "I build and operate multi-cloud platforms on AWS and Google Cloud with Docker, Kubernetes, Terraform, and GitOps, alongside Vault secret management and WireGuard/OpenVPN access.",
                 },
               ].map(({ icon: Icon, area, summary, description }) => (
                 <details key={area} name="expertise" className="group border-b border-foreground/15">

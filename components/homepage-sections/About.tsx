@@ -13,23 +13,23 @@ const glance = [
   {
     icon: Compass,
     label: "Focus",
-    value: "Applied AI · Agents · RAG · Distributed systems",
+    value: "Backend & Distributed Systems · Applied AI · Cloud",
   },
   {
     icon: Rocket,
     label: "Product delivery",
-    value: "Companion lending workflows · ViHi on iOS & Android",
+    value: "Regulated AI workflows · ViHi on iOS & Android",
   },
   { icon: MapPin, label: "Based in", value: "Bengaluru, India" },
   {
     icon: ShieldCheck,
     label: "Infrastructure",
-    value: "Employee SSO & VPN · AWS/GCP deployments",
+    value: "AWS & GCP · Kubernetes · Terraform · Vault · VPN",
   },
   {
     icon: Sparkles,
     label: "Leadership",
-    value: "Led a team of 6+ engineers at Zeliot",
+    value: "Mentored 6+ engineers and led architecture at Zeliot",
   },
 ];
 
@@ -38,8 +38,8 @@ export default function About() {
     <Section
       id="about"
       eyebrow="About"
-      title="From an AI workflow to a working product"
-      description="Applied AI engineering with the backend, infrastructure, and delivery experience to bring it into production."
+      title="Distributed systems and applied AI in production"
+      description="Backend, cloud infrastructure, and applied AI engineering from 0-to-1 builds to Tier-1 enterprise teams."
     >
       <div className="grid items-start gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
         <div className="terminal-card border border-slate-800 bg-foreground/[0.02] p-6 sm:p-7">
@@ -68,15 +68,17 @@ export default function About() {
           <div className="mt-5 space-y-4 text-sm leading-relaxed text-gray-300 sm:text-base sm:leading-7 [&_strong]:font-medium [&_strong]:text-gray-100">
             <p>
               While studying computer science at <strong>IIIT Una</strong>, I
-              co-founded <strong>Career Capsule</strong> and built a live
-              classroom that brought more than 100 students into a single
-              session.
+              co-founded <strong>Career Capsule</strong> and built a WebRTC live
+              classroom platform on autoscaling Kubernetes microservices serving
+              hundreds of students.
             </p>
             <p>
-              At <strong>Neosenth</strong>, launching ViHi on iOS and Android
-              meant working on both sides of the product: the experience people
-              used on their phones and the Go services, employee SSO/VPN, and
-              AWS/GCP infrastructure our team needed to run it.
+              Since then, my work has spanned leading backend architecture and
+              mentoring engineers across event-driven Kafka and Temporal
+              platforms, architecting <strong>ViHi</strong> (a video-first
+              mobile beauty marketplace on iOS and Android across 10 Indian
+              locales), and building governed production AI agents, MCP
+              integrations, and evaluation systems.
             </p>
           </div>
         </div>
