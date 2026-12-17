@@ -27,7 +27,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
   build-and-push:
+    needs: quality
     runs-on: ubuntu-latest
     outputs:
       sha_short: ${{ steps.set-outputs.outputs.sha_short }}
@@ -184,18 +206,6 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
             echo "No existing docker-compose.yml found"
           fi
-
-      - name: Stop existing containers (if running)
-        if: steps.check-existing.outputs.exists == 'true'
-        run: |
-          ssh -p ${{ secrets.DEPLOYMENT_PORT }} ${{ secrets.DEPLOYMENT_USER }}@${{ secrets.DEPLOYMENT_HOST }} \
-            "cd ${{ env.DEPLOYMENT_DIR }} && \
-             if docker compose ps -q | grep -q .; then \
-               echo 'Stopping existing containers...'; \
-               docker compose down --remove-orphans || true; \
-             else \
-               echo 'No running containers found'; \
-             fi"
 
       - name: Pull Docker image
         run: |

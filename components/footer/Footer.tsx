@@ -35,7 +35,7 @@ export default function Footer() {
               <span className="font-mono text-sm text-gray-200">{siteData.name}</span>
             </div>
             <p className="mt-4 text-sm text-gray-500 leading-relaxed">
-              {siteData.tagline} Based in {siteData.location}.
+              {siteData.tagline}
             </p>
           </div>
 
@@ -74,6 +74,14 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href="/rss.xml"
+                    className="text-sm text-gray-400 hover:text-primary transition-colors"
+                  >
+                    RSS
+                  </a>
+                </li>
               </ul>
             </div>
           </div>

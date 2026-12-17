@@ -1,7 +1,6 @@
 import Image from "next/image";
 import {
   Compass,
-  MapPin,
   Rocket,
   ShieldCheck,
   Sparkles,
@@ -20,7 +19,6 @@ const glance = [
     label: "Product delivery",
     value: "Regulated AI workflows · ViHi on iOS & Android",
   },
-  { icon: MapPin, label: "Based in", value: "Bengaluru, India" },
   {
     icon: ShieldCheck,
     label: "Infrastructure",

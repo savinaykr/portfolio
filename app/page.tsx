@@ -22,9 +22,10 @@ export default async function Home() {
   // Only the homepage Blog teaser needs slug/title/excerpt/date. Strip the full
   // post body so it isn't serialized into the homepage payload (smaller HTML,
   // and post content stays on its own /blog/[slug] page).
-  const posts = getAllPosts().map(({ content, ...meta }) => ({
-    ...meta,
+  const posts = getAllPosts().map((post) => ({
+    ...post,
     content: "",
+    headings: [],
   }));
   return (
     <main>

@@ -44,16 +44,6 @@ export default function OpenGraphImage() {
       <div
         style={{
           display: "flex",
-          fontSize: 26,
-          color: "#d1d5db",
-          marginTop: 12,
-        }}
-      >
-        {siteData.location}
-      </div>
-      <div
-        style={{
-          display: "flex",
           fontSize: 25,
           color: "#d1d5db",
           marginTop: 44,

@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { siteData } from "@/lib/siteData";
 import ThemeSelect from "./ThemeSelect";
+import MobileNav from "./MobileNav";
 
 export default function Navbar() {
   return (
@@ -16,6 +17,7 @@ export default function Navbar() {
         <Link href="/blog" className="hidden text-gray-300 hover:text-primary sm:inline">Writing</Link>
         <Link href="/#contact" className="py-3 text-primary">Contact</Link>
         <ThemeSelect />
+        <MobileNav />
       </nav>
     </header>
   );

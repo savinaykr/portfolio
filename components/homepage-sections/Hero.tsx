@@ -1,4 +1,5 @@
-import { MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { siteData } from "@/lib/siteData";
 
 const HIGHLIGHTS = [
@@ -16,11 +17,7 @@ export default function Hero() {
       <p className="mt-3 text-lg font-medium text-primary">
         Senior Software &amp; Applied AI Engineer
       </p>
-      <ul className="mt-4 flex flex-wrap items-center gap-2" aria-label="Focus and location">
-        <li className="inline-flex items-center gap-1.5 border border-foreground/15 bg-foreground/[0.03] px-2.5 py-1 font-mono text-xs text-gray-300">
-          <MapPin className="size-3.5 text-primary" aria-hidden />
-          {siteData.location}
-        </li>
+      <ul className="mt-4 flex flex-wrap items-center gap-2" aria-label="Focus areas">
         {HIGHLIGHTS.map((item) => (
           <li
             key={item}
@@ -46,6 +43,22 @@ export default function Hero() {
           network automation, high-throughput telemetry pipelines, cyber
           intelligence, and live streaming platforms.
         </p>
+      </div>
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <Link
+          href="/#contact"
+          className="inline-flex min-h-10 items-center gap-2 bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          Get in touch
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+        <Link
+          href="/blog"
+          className="inline-flex min-h-10 items-center gap-2 border border-foreground/20 px-4 py-2 text-sm font-medium text-gray-200 transition-colors hover:border-primary/50 hover:text-primary"
+        >
+          Read writing
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
       </div>
     </header>
   );

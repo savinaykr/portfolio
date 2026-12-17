@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { featuredWork } from "@/lib/career";
+import { siteData } from "@/lib/siteData";
+import { breadcrumbSchema } from "@/lib/jsonLd";
+import JsonLd from "@/components/seo/JsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -13,15 +17,55 @@ async function getStory({ params }: Props) {
   return featuredWork.find((work) => work.id === slug) ?? notFound();
 }
 
-export async function generateMetadata(props: Props) {
+export async function generateMetadata(props: Props): Promise<Metadata> {
   const work = await getStory(props);
-  return { title: work.title, description: work.summary, alternates: { canonical: `/work/${work.id}` } };
+  const url = `/work/${work.id}`;
+  return {
+    title: work.title,
+    description: work.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      title: work.title,
+      description: work.summary,
+      url,
+      siteName: siteData.name,
+      authors: [siteData.name],
+    },
+    twitter: {
+      card: "summary_large_image",
+      creator: `@${siteData.handle}`,
+      title: work.title,
+      description: work.summary,
+    },
+  };
 }
 
 export default async function StoryPage(props: Props) {
   const work = await getStory(props);
+  const workUrl = `${siteData.url}/work/${work.id}`;
+  const creativeWorkSchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: work.title,
+    description: work.summary,
+    url: workUrl,
+    keywords: work.tools.join(", "),
+    author: { "@id": `${siteData.url}/#person`, "@type": "Person", name: siteData.name },
+  };
+
   return (
     <main className="mx-auto max-w-3xl px-5 py-28 lg:py-36">
+      <JsonLd
+        data={[
+          creativeWorkSchema,
+          breadcrumbSchema([
+            { name: "Home", url: siteData.url },
+            { name: "Stories", url: `${siteData.url}/#projects` },
+            { name: work.title, url: workUrl },
+          ]),
+        ]}
+      />
       <Link
         className="inline-flex items-center gap-1.5 text-sm text-gray-400 transition-colors hover:text-primary"
         href={`/#${work.id}`}

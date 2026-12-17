@@ -18,12 +18,6 @@ export function personSchema() {
     jobTitle: siteData.role,
     description: siteData.summary,
     email: `mailto:${siteData.email}`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Bengaluru",
-      addressRegion: "Karnataka",
-      addressCountry: "IN",
-    },
     worksFor: {
       "@type": "Organization",
       name: siteData.worksFor.name,
@@ -36,7 +30,6 @@ export function personSchema() {
     hasOccupation: {
       "@type": "Occupation",
       name: siteData.role,
-      occupationLocation: { "@type": "City", name: "Bengaluru" },
       skills: siteData.knowsAbout.join(", "),
     },
     knowsAbout: [...siteData.knowsAbout],

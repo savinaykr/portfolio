@@ -1,6 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { Controller, useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+import { CheckCircle2, XCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -20,49 +24,52 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
 import { Textarea } from "../ui/textarea";
-
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogTitle,
 } from "../ui/dialog";
-import { sendMailContactEmail } from "./contactActions";
 import { LoadingButton } from "../ui/loading-button";
-import CheckCircleIcon from "@heroicons/react/24/outline/CheckCircleIcon";
-import XCircleIcon from "@heroicons/react/24/outline/XCircleIcon";
+import { sendMailContactEmail } from "./contactActions";
 
 const schema = yup.object().shape({
-  name: yup.string().required("Name is required"),
-  // contact: yup
-  //   .mixed()
-  //   .test("is-valid-contact", "Invalid email or phone", (val) => {
-  //     const emailRegex =
-  //       /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
-  //     // const phoneRegex = /^\d{10}$/;
-  //     // return emailRegex.test(val as string) || phoneRegex.test(val as string);
-  //     return emailRegex.test(val as string);
-  //   })
-  //   .required("Contact is required"),
-  contact: yup.string().email().required("Contact is required"),
-  message: yup.string().required("Message is required"),
+  name: yup.string().trim().max(120).required("Name is required"),
+  contact: yup
+    .string()
+    .trim()
+    .email("Please enter a valid email address")
+    .max(254)
+    .required("Email is required"),
   subject: yup.string().required("Subject is required"),
+  message: yup
+    .string()
+    .trim()
+    .min(5, "Message must be at least 5 characters")
+    .max(5000)
+    .required("Message is required"),
+  website: yup.string().default(""),
 });
+
+type ContactFormValues = yup.InferType<typeof schema>;
 
 export function ContactCard() {
   const {
+    control,
     register,
     handleSubmit,
-    setValue,
     formState: { errors },
     reset,
-  } = useForm({
+  } = useForm<ContactFormValues>({
     resolver: yupResolver(schema),
+    defaultValues: {
+      name: "",
+      contact: "",
+      subject: "",
+      message: "",
+      website: "",
+    },
   });
 
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
@@ -78,9 +85,12 @@ export function ContactCard() {
         subject: data.subject,
         email: data.contact,
         message: data.message,
+        website: data.website,
       });
-      if (!result) {
-        setIsError("An error occurred, please try again later.");
+      if (!result.ok) {
+        setIsError(result.error || "An error occurred, please try again later.");
+      } else {
+        reset();
       }
     } catch {
       setIsError("An error occurred, please try again later.");
@@ -97,56 +107,71 @@ export function ContactCard() {
         <CardDescription>I&rsquo;ll reply directly to your inbox.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={onSubmit}>
+        <form onSubmit={onSubmit} noValidate>
+          <input
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+            {...register("website")}
+          />
           <div className="grid w-full items-center gap-4">
             <div className="flex flex-col space-y-1.5">
               <Label htmlFor="name">Name</Label>
               <Input
                 id="name"
                 placeholder="Your name"
+                autoComplete="name"
                 {...register("name")}
               />
               {errors.name && (
-                <p className="text-red-500">{errors.name.message}</p>
+                <p role="alert" className="text-xs text-red-400">
+                  {errors.name.message}
+                </p>
               )}
             </div>
             <div className="flex flex-col space-y-1.5">
               <Label htmlFor="contact-email">Email</Label>
               <Input
                 id="contact-email"
+                type="email"
                 placeholder="you@example.com"
+                autoComplete="email"
                 {...register("contact")}
               />
               {errors.contact && (
-                <p className="text-red-500">{errors.contact.message}</p>
+                <p role="alert" className="text-xs text-red-400">
+                  {errors.contact.message}
+                </p>
               )}
             </div>
             <div className="flex flex-col space-y-1.5">
               <Label htmlFor="subject">Subject</Label>
-              <Select
+              <Controller
                 name="subject"
-                onValueChange={(value) => {
-                  setValue("subject", value);
-                }}
-              >
-                <SelectTrigger id="subject">
-                  <SelectValue
-                    placeholder="Select a subject"
-                    {...register("subject")}
-                  />
-                </SelectTrigger>
-                <SelectContent position="popper">
-                  <SelectItem value="enquiry">Enquiry ❓</SelectItem>
-                  <SelectItem value="suggestion">Suggestions 💡</SelectItem>
-                  <SelectItem value="collaboration">
-                    Collaboration 🤝
-                  </SelectItem>
-                  <SelectItem value="hire">Hire Me 👋💼</SelectItem>
-                  <SelectItem value="social">Social Media 📱</SelectItem>
-                </SelectContent>
-              </Select>
+                control={control}
+                render={({ field }) => (
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <SelectTrigger id="subject">
+                      <SelectValue placeholder="Select a subject" />
+                    </SelectTrigger>
+                    <SelectContent position="popper">
+                      <SelectItem value="enquiry">Enquiry ❓</SelectItem>
+                      <SelectItem value="suggestion">Suggestions 💡</SelectItem>
+                      <SelectItem value="collaboration">
+                        Collaboration 🤝
+                      </SelectItem>
+                      <SelectItem value="hire">Hire Me 👋💼</SelectItem>
+                      <SelectItem value="social">Social Media 📱</SelectItem>
+                    </SelectContent>
+                  </Select>
+                )}
+              />
               {errors.subject && (
-                <p className="text-red-500">{errors.subject.message}</p>
+                <p role="alert" className="text-xs text-red-400">
+                  {errors.subject.message}
+                </p>
               )}
             </div>
             <div className="flex flex-col space-y-1.5">
@@ -157,11 +182,13 @@ export function ContactCard() {
                 {...register("message")}
               />
               {errors.message && (
-                <p className="text-red-500">{errors.message.message}</p>
+                <p role="alert" className="text-xs text-red-400">
+                  {errors.message.message}
+                </p>
               )}
             </div>
           </div>
-          <CardFooter className="pt-2 px-0 flex justify-between">
+          <CardFooter className="pt-4 px-0 flex justify-between">
             <Button type="button" variant="outline" onClick={() => reset()}>
               Reset
             </Button>
@@ -176,22 +203,22 @@ export function ContactCard() {
           {!isError ? (
             <>
               <DialogTitle>Thank you!</DialogTitle>
-              <DialogDescription className="pt-2 text-center">
-                <div className="flex justify-center w-full p-2">
-                  <CheckCircleIcon className="w-20 h-20 text-green-500" />
-                </div>
-                Your message has been sent. I&lsquo;ll get back to you as soon
+              <div className="flex justify-center w-full p-2">
+                <CheckCircle2 className="size-16 text-green-500" aria-hidden />
+              </div>
+              <DialogDescription className="text-center">
+                Your message has been sent. I&rsquo;ll get back to you as soon
                 as possible.
               </DialogDescription>
             </>
           ) : (
             <>
               <DialogTitle>Oops!</DialogTitle>
-              <DialogDescription className="pt-2 text-center">
-                <div className="flex justify-center w-full p-2">
-                  <XCircleIcon className="w-20 h-20 text-red-500" />
-                </div>
-                Something went wrong. Please try again later.
+              <div className="flex justify-center w-full p-2">
+                <XCircle className="size-16 text-red-500" aria-hidden />
+              </div>
+              <DialogDescription className="text-center">
+                {isError}
               </DialogDescription>
             </>
           )}

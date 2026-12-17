@@ -5,11 +5,10 @@ export const siteData = {
   url: "https://savinaykumar.com",
   email: "savinaykumar@outlook.com",
   role: "Senior Software & Applied AI Engineer",
-  location: "Bengaluru, India",
   tagline:
     "I build distributed backend systems and production AI workflows.",
   summary:
-    "Savinay Kumar is a senior software and applied AI engineer in Bengaluru. His work spans backend distributed systems, production AI agents, retrieval, and cloud infrastructure.",
+    "Savinay Kumar is a senior software and applied AI engineer. His work spans backend distributed systems, production AI agents, retrieval, and cloud infrastructure.",
   focus: "Backend & Distributed Systems · Applied AI · Agentic Systems · Cloud",
   contactInvitation:
     "Open to conversations about distributed systems, applied AI, and products worth building.",

@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getPostBySlug, getAllSlugs } from "@/lib/blog";
+import { getPostBySlug, getAllSlugs, formatPostDate } from "@/lib/blog";
 import { siteData } from "@/lib/siteData";
 
 export const size = { width: 1200, height: 630 };
@@ -18,13 +18,7 @@ export default async function OgImage({
   const { slug } = await params;
   const post = getPostBySlug(slug);
   const title = post?.title ?? "Blog";
-  const date = post?.date
-    ? new Date(post.date).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "";
+  const date = post?.date ? formatPostDate(post.date, "long") : "";
 
   return new ImageResponse(
     (

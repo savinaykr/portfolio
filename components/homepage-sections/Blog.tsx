@@ -1,14 +1,16 @@
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight, CalendarDays, Rss } from "lucide-react";
 import Section from "@/components/shared/Section";
-import type { BlogPost } from "@/lib/blog";
+import { formatPostDate, type BlogPost } from "@/lib/blog";
 
 export interface IBlogProps {
   posts: BlogPost[];
 }
 
 export default function Blog({ posts }: IBlogProps) {
+  const visiblePosts = posts.slice(0, 4);
+
   return (
     <Section
       id="blog"
@@ -20,69 +22,64 @@ export default function Blog({ posts }: IBlogProps) {
       {posts.length === 0 ? (
         <p className="text-gray-500">No posts yet. Check back soon.</p>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2">
-          {posts.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="terminal-card group flex h-full flex-col border border-slate-800 bg-foreground/[0.02] p-6 transition-colors hover:border-primary/40"
-            >
-              {(post.date || post.updated) && (
-                <time
-                  dateTime={post.date || post.updated}
-                  className="inline-flex items-center gap-1.5 text-xs text-gray-500"
-                >
-                  <CalendarDays className="size-3.5 shrink-0" aria-hidden />
-                  {post.date ? "" : "Updated "}
-                  {new Date((post.date || post.updated) + "T00:00:00Z").toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                    timeZone: "UTC",
-                  })}
-                </time>
-              )}
-              <h3 className="mt-3 font-display text-lg font-semibold text-gray-100 transition-colors group-hover:text-primary">
-                {post.title}
-              </h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-400">
-                {post.excerpt}
-              </p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                Read more
-                <ArrowRight
-                  className="size-4 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </span>
-            </Link>
-          ))}
-          {posts.length % 2 === 1 && (
+        <>
+          <div className="grid gap-5 md:grid-cols-2">
+            {visiblePosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="terminal-card group flex h-full flex-col border border-slate-800 bg-foreground/[0.02] p-6 transition-colors hover:border-primary/40"
+              >
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-gray-500">
+                  {(post.date || post.updated) && (
+                    <time
+                      dateTime={post.date || post.updated}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <CalendarDays className="size-3.5 shrink-0" aria-hidden />
+                      {post.date ? "" : "Updated "}
+                      {formatPostDate(post.date || post.updated, "long")}
+                    </time>
+                  )}
+                  {(post.date || post.updated) && <span aria-hidden>·</span>}
+                  <span>{post.readingTimeMinutes} min read</span>
+                </div>
+                <h3 className="mt-3 font-display text-lg font-semibold text-gray-100 transition-colors group-hover:text-primary">
+                  {post.title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-400">
+                  {post.excerpt}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                  Read more
+                  <ArrowRight
+                    className="size-4 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800/80 pt-5">
             <Link
               href="/blog"
-              className="terminal-card group flex h-full flex-col justify-between border border-dashed border-slate-800 bg-foreground/[0.01] p-6 transition-colors hover:border-primary/40"
+              className="group inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-primary hover:underline"
             >
-              <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-gray-500">
-                  Archive
-                </p>
-                <h3 className="mt-3 font-display text-lg font-semibold text-gray-100 transition-colors group-hover:text-primary">
-                  Browse all engineering notes
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-400">
-                  Read all {posts.length} articles on agentic workflows, LLM evaluation, inference, and product architecture.
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                View all posts
-                <ArrowRight
-                  className="size-4 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </span>
+              View all {posts.length} posts
+              <ArrowRight
+                className="size-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden
+              />
             </Link>
-          )}
-        </div>
+            <a
+              href="/rss.xml"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-gray-400 transition-colors hover:text-primary"
+            >
+              <Rss className="size-3.5 text-primary" aria-hidden />
+              RSS feed
+            </a>
+          </div>
+        </>
       )}
     </Section>
   );

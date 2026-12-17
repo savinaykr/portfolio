@@ -1,34 +1,38 @@
-// implement node mailer
-import { config } from "@/config";
 import { createTransport } from "nodemailer";
+import { getSmtpConfig } from "@/config";
+import { siteData } from "@/lib/siteData";
 
 interface MailOptions {
   from: string;
   to: string;
+  replyTo?: string;
   subject: string;
-  text?: string;
-  html?: string;
+  text: string;
+  html: string;
 }
 
-interface EmailTemplateProps {
+export interface EmailTemplateProps {
   name: string;
   email: string;
   subject: string;
   message: string;
 }
 
-const transporter = createTransport({
-  host: config.smtp.host,
-  port: config.smtp.port,
-  secure: config.smtp.secure,
-  auth: {
-    user: config.smtp.user,
-    pass: config.smtp.pass,
-  },
-});
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 const generateEmailHTML = (props: EmailTemplateProps): string => {
-  const { name, email, subject, message } = props;
+  const name = escapeHtml(props.name);
+  const email = escapeHtml(props.email);
+  const subject = escapeHtml(props.subject);
+  const message = escapeHtml(props.message);
+
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto">
       <h2 style="color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px">
@@ -47,26 +51,41 @@ const generateEmailHTML = (props: EmailTemplateProps): string => {
         </div>
       </div>
       <div style="border-top: 2px solid #eee; padding-top: 10px; color: #666; font-size: 12px">
-        <p>This email was sent from the contact form on CodeSark Portfolio.</p>
+        <p>Sent from the contact form on ${escapeHtml(siteData.name)} Portfolio (${escapeHtml(siteData.url)}).</p>
       </div>
     </div>
   `;
 };
 
-// write send mail function
 export const sendMail = async (
   to: string,
   subject: string,
   text: string,
-  templateProps: EmailTemplateProps
+  templateProps: EmailTemplateProps,
 ): Promise<boolean> => {
   try {
+    const smtp = getSmtpConfig();
+    const transporter = createTransport({
+      host: smtp.host,
+      port: smtp.port,
+      secure: smtp.secure,
+      auth: {
+        user: smtp.user,
+        pass: smtp.pass,
+      },
+    });
+
+    const fromAddress = smtp.fromName
+      ? `"${smtp.fromName.replace(/"/g, "")}" <${smtp.from}>`
+      : smtp.from;
+
     const mailOptions: MailOptions = {
-      from: process.env.NEXT_MAIL_USER || "",
+      from: fromAddress,
       to,
+      replyTo: templateProps.email,
       subject,
       text,
-      html: generateEmailHTML(templateProps)
+      html: generateEmailHTML(templateProps),
     };
 
     const info = await transporter.sendMail(mailOptions);

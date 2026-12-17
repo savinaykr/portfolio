@@ -21,6 +21,11 @@ const robotoMono = Roboto_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteData.url),
   manifest: "/site.webmanifest",
+  alternates: {
+    types: {
+      "application/rss+xml": "/rss.xml",
+    },
+  },
   applicationName: siteData.name,
   authors: [{ name: siteData.name, url: siteData.url }],
   creator: siteData.name,
@@ -41,7 +46,6 @@ export const metadata: Metadata = {
     "Kubernetes",
     "Backend Engineer",
     "Go",
-    "Bengaluru",
     ...siteData.knowsAbout,
   ],
   icons: {
